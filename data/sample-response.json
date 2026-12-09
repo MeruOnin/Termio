@@ -1,0 +1,779 @@
+{
+  "success": true,
+  "request_id": "23c941f5-996d-48dc-a41e-797a6d9baecf",
+  "generated_at": "2026-12-09T11:34:28.677895+00:00",
+  "student": {
+    "first_name": "حسین",
+    "last_name": "حیدری",
+    "diploma_type": "technical_software",
+    "current_term": 4,
+    "is_last_term": false,
+    "remaining_mandatory_units_estimate": 27,
+    "passed_units": 51,
+    "coordination_courses_eligible": true
+  },
+  "semester": 4051,
+  "data_freshness": {
+    "general": "historical_snapshot",
+    "specialized": "historical_snapshot"
+  },
+  "request": {
+    "days_per_week": 4,
+    "max_units": 24,
+    "earliest_time": "08:00",
+    "latest_time": "18:00",
+    "max_general_courses": 3
+  },
+  "summary": {
+    "plans_count": 2,
+    "best_plan_rank": 1,
+    "best_plan_score": 2819.25,
+    "has_valid_schedule": true
+  },
+  "plans": [
+    {
+      "rank": 1,
+      "score": 2819.25,
+      "total_units": 24,
+      "requested_units": 24,
+      "shortfall_units": 0,
+      "is_exact_unit_target": true,
+      "day_count": 4,
+      "max_gap_minutes_in_plan": 45,
+      "days": [
+        {
+          "day": 0,
+          "day_name": "شنبه",
+          "classes": [
+            {
+              "course_code": "98923",
+              "course_name": "آیین زندگی (اخلاق کاربردی)",
+              "offering_code": "226443",
+              "instructor": "مجید یزدانی",
+              "start": 585,
+              "end": 675,
+              "start_time": "09:45",
+              "end_time": "11:15",
+              "location": null,
+              "units": 2,
+              "difficulty": 3
+            },
+            {
+              "course_code": "5990102228",
+              "course_name": "آزمایشگاه سیستم عامل",
+              "offering_code": "3160401",
+              "instructor": "رامینا راشدیان",
+              "start": 705,
+              "end": 795,
+              "start_time": "11:45",
+              "end_time": "13:15",
+              "location": "مهارت و کارآفرینی-سایت 3 دانشکده مهارت",
+              "units": 1,
+              "difficulty": 1
+            },
+            {
+              "course_code": "5990159901",
+              "course_name": "کارگاه شبکه های کامپیوتری",
+              "offering_code": "3160416",
+              "instructor": "محسن زمانیان نجف آبادی",
+              "start": 795,
+              "end": 930,
+              "start_time": "13:15",
+              "end_time": "15:30",
+              "location": "مهارت و کارآفرینی-سایت 5 دانشکده مهارت",
+              "units": 1,
+              "difficulty": 1
+            },
+            {
+              "course_code": "5990181603",
+              "course_name": "آزمایشگاه نرم افزارهای اداری",
+              "offering_code": "3160419",
+              "instructor": "محسن زمانیان نجف آبادی",
+              "start": 930,
+              "end": 1020,
+              "start_time": "15:30",
+              "end_time": "17:00",
+              "location": "مهارت و کارآفرینی-سایت 5 دانشکده مهارت",
+              "units": 1,
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "day_name": "یکشنبه",
+          "classes": [
+            {
+              "course_code": "5990108189",
+              "course_name": "امنیت شبکه",
+              "offering_code": "3169405",
+              "instructor": "سعید نصری",
+              "start": 480,
+              "end": 570,
+              "start_time": "08:00",
+              "end_time": "09:30",
+              "location": "مهارت و کارآفرینی-کلاس 210 دانشکده مهارت",
+              "units": 2,
+              "difficulty": 3
+            },
+            {
+              "course_code": "99073",
+              "course_name": "اندیشه های امامین انقلاب اسلامی و وصایای حضرت امام خمینی(ره)",
+              "offering_code": "226006",
+              "instructor": "بهرام منتظری",
+              "start": 585,
+              "end": 675,
+              "start_time": "09:45",
+              "end_time": "11:15",
+              "location": null,
+              "units": 1,
+              "difficulty": 1
+            },
+            {
+              "course_code": "90128",
+              "course_name": "دانش خانواده و جمعیت",
+              "offering_code": "226028",
+              "instructor": "سیدمهدی موسویان نجف آبادی",
+              "start": 675,
+              "end": 750,
+              "start_time": "11:15",
+              "end_time": "12:30",
+              "location": null,
+              "units": 2,
+              "difficulty": 3
+            },
+            {
+              "course_code": "5990181265",
+              "course_name": "برنامه نویسی سخت افزار",
+              "offering_code": "3160451",
+              "instructor": "محمدرضا فرقانی",
+              "start": 795,
+              "end": 975,
+              "start_time": "13:15",
+              "end_time": "16:15",
+              "location": "مهارت و کارآفرینی-کلاس 202 دانشکده مهارت",
+              "units": 2,
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "day_name": "سه‌شنبه",
+          "classes": [
+            {
+              "course_code": "5990111675",
+              "course_name": "برنامه‌نویسی مبتنی بر وب",
+              "offering_code": "3160458",
+              "instructor": "امین دلیری",
+              "start": 795,
+              "end": 930,
+              "start_time": "13:15",
+              "end_time": "15:30",
+              "location": "مهارت و کارآفرینی-سایت 2 دانشکده مهارت",
+              "units": 2,
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "day_name": "پنجشنبه",
+          "classes": [
+            {
+              "course_code": "5990181263",
+              "course_name": "برنامه نویسی موبایل 2",
+              "offering_code": "3160455",
+              "instructor": "مهدی فرهانی",
+              "start": 615,
+              "end": 795,
+              "start_time": "10:15",
+              "end_time": "13:15",
+              "location": "مهارت و کارآفرینی-سایت 1 دانشکده مهارت",
+              "units": 2,
+              "difficulty": 2
+            },
+            {
+              "course_code": "5990181277",
+              "course_name": "مباحث ویژه در برنامه نویسی",
+              "offering_code": "3160456",
+              "instructor": "مهدی فرهانی",
+              "start": 795,
+              "end": 930,
+              "start_time": "13:15",
+              "end_time": "15:30",
+              "location": "مهارت و کارآفرینی-کلاس 114 دانشکده مهارت",
+              "units": 2,
+              "difficulty": 2
+            },
+            {
+              "course_code": "5990181267",
+              "course_name": "مبانی ساختمان گسسته",
+              "offering_code": "3160340",
+              "instructor": "مهدی محمدی جوزدانی",
+              "start": 930,
+              "end": 1020,
+              "start_time": "15:30",
+              "end_time": "17:00",
+              "location": "مهارت و کارآفرینی-کلاس 106 دانشکده مهارت",
+              "units": 2,
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "coordination_courses": [
+        {
+          "course_code": "5990114704",
+          "course_name": "پروژه",
+          "units": 2,
+          "offering_code": "3160500",
+          "instructor": "محمدرضا فرقانی",
+          "note": "فاقد زمان‌بندی کلاس؛ برای هماهنگی با مدیر گروه و استاد"
+        },
+        {
+          "course_code": "5990156372",
+          "course_name": "کارآموزی",
+          "units": 2,
+          "offering_code": "3160525",
+          "instructor": "محمدرضا فرقانی",
+          "note": "فاقد زمان‌بندی کلاس؛ برای هماهنگی با مدیر گروه و استاد"
+        }
+      ],
+      "selected_courses": [
+        {
+          "course_code": "5990181267",
+          "course_name": "مبانی ساختمان گسسته",
+          "units": 2,
+          "offering_code": "3160340",
+          "instructor": "مهدی محمدی جوزدانی",
+          "course_type": "specialized",
+          "is_general": false,
+          "is_coordination": false
+        },
+        {
+          "course_code": "5990111675",
+          "course_name": "برنامه‌نویسی مبتنی بر وب",
+          "units": 2,
+          "offering_code": "3160458",
+          "instructor": "امین دلیری",
+          "course_type": "specialized",
+          "is_general": false,
+          "is_coordination": false
+        },
+        {
+          "course_code": "5990159901",
+          "course_name": "کارگاه شبکه های کامپیوتری",
+          "units": 1,
+          "offering_code": "3160416",
+          "instructor": "محسن زمانیان نجف آبادی",
+          "course_type": "specialized",
+          "is_general": false,
+          "is_coordination": false
+        },
+        {
+          "course_code": "5990181603",
+          "course_name": "آزمایشگاه نرم افزارهای اداری",
+          "units": 1,
+          "offering_code": "3160419",
+          "instructor": "محسن زمانیان نجف آبادی",
+          "course_type": "base",
+          "is_general": false,
+          "is_coordination": false
+        },
+        {
+          "course_code": "5990108189",
+          "course_name": "امنیت شبکه",
+          "units": 2,
+          "offering_code": "3169405",
+          "instructor": "سعید نصری",
+          "course_type": "optional-selective",
+          "is_general": false,
+          "is_coordination": false
+        },
+        {
+          "course_code": "5990181263",
+          "course_name": "برنامه نویسی موبایل 2",
+          "units": 2,
+          "offering_code": "3160455",
+          "instructor": "مهدی فرهانی",
+          "course_type": "specialized",
+          "is_general": false,
+          "is_coordination": false
+        },
+        {
+          "course_code": "5990181265",
+          "course_name": "برنامه نویسی سخت افزار",
+          "units": 2,
+          "offering_code": "3160451",
+          "instructor": "محمدرضا فرقانی",
+          "course_type": "specialized",
+          "is_general": false,
+          "is_coordination": false
+        },
+        {
+          "course_code": "5990181277",
+          "course_name": "مباحث ویژه در برنامه نویسی",
+          "units": 2,
+          "offering_code": "3160456",
+          "instructor": "مهدی فرهانی",
+          "course_type": "optional-selective",
+          "is_general": false,
+          "is_coordination": false
+        },
+        {
+          "course_code": "5990102228",
+          "course_name": "آزمایشگاه سیستم عامل",
+          "units": 1,
+          "offering_code": "3160401",
+          "instructor": "رامینا راشدیان",
+          "course_type": "specialized",
+          "is_general": false,
+          "is_coordination": false
+        },
+        {
+          "course_code": "5990114704",
+          "course_name": "پروژه",
+          "units": 2,
+          "offering_code": "3160500",
+          "instructor": "محمدرضا فرقانی",
+          "course_type": "specialized",
+          "is_general": false,
+          "is_coordination": true
+        },
+        {
+          "course_code": "5990156372",
+          "course_name": "کارآموزی",
+          "units": 2,
+          "offering_code": "3160525",
+          "instructor": "محمدرضا فرقانی",
+          "course_type": "specialized",
+          "is_general": false,
+          "is_coordination": true
+        },
+        {
+          "course_code": "90128",
+          "course_name": "دانش خانواده و جمعیت",
+          "units": 2,
+          "offering_code": "226028",
+          "instructor": "سیدمهدی موسویان نجف آبادی",
+          "course_type": "general",
+          "is_general": true,
+          "is_coordination": false
+        },
+        {
+          "course_code": "98923",
+          "course_name": "آیین زندگی (اخلاق کاربردی)",
+          "units": 2,
+          "offering_code": "226443",
+          "instructor": "مجید یزدانی",
+          "course_type": "general",
+          "is_general": true,
+          "is_coordination": false
+        },
+        {
+          "course_code": "99073",
+          "course_name": "اندیشه های امامین انقلاب اسلامی و وصایای حضرت امام خمینی(ره)",
+          "units": 1,
+          "offering_code": "226006",
+          "instructor": "بهرام منتظری",
+          "course_type": "general",
+          "is_general": true,
+          "is_coordination": false
+        }
+      ],
+      "metrics": {
+        "gaps": [
+          30,
+          0,
+          0,
+          15,
+          0,
+          45,
+          0,
+          0
+        ],
+        "daily_load": {
+          "0": 4,
+          "1": 4,
+          "3": 1,
+          "5": 3
+        },
+        "heavy_days": 3,
+        "max_gap_minutes": 45,
+        "total_gap_minutes": 90
+      }
+    },
+    {
+      "rank": 2,
+      "score": 2525,
+      "total_units": 24,
+      "requested_units": 24,
+      "shortfall_units": 0,
+      "is_exact_unit_target": true,
+      "day_count": 4,
+      "max_gap_minutes_in_plan": 120,
+      "days": [
+        {
+          "day": 1,
+          "day_name": "یکشنبه",
+          "classes": [
+            {
+              "course_code": "5990108189",
+              "course_name": "امنیت شبکه",
+              "offering_code": "3169405",
+              "instructor": "سعید نصری",
+              "start": 480,
+              "end": 570,
+              "start_time": "08:00",
+              "end_time": "09:30",
+              "location": "مهارت و کارآفرینی-کلاس 210 دانشکده مهارت",
+              "units": 2,
+              "difficulty": 3
+            },
+            {
+              "course_code": "99073",
+              "course_name": "اندیشه های امامین انقلاب اسلامی و وصایای حضرت امام خمینی(ره)",
+              "offering_code": "226006",
+              "instructor": "بهرام منتظری",
+              "start": 585,
+              "end": 675,
+              "start_time": "09:45",
+              "end_time": "11:15",
+              "location": null,
+              "units": 1,
+              "difficulty": 1
+            },
+            {
+              "course_code": "90128",
+              "course_name": "دانش خانواده و جمعیت",
+              "offering_code": "226028",
+              "instructor": "سیدمهدی موسویان نجف آبادی",
+              "start": 675,
+              "end": 750,
+              "start_time": "11:15",
+              "end_time": "12:30",
+              "location": null,
+              "units": 2,
+              "difficulty": 3
+            },
+            {
+              "course_code": "5990181265",
+              "course_name": "برنامه نویسی سخت افزار",
+              "offering_code": "3160451",
+              "instructor": "محمدرضا فرقانی",
+              "start": 795,
+              "end": 975,
+              "start_time": "13:15",
+              "end_time": "16:15",
+              "location": "مهارت و کارآفرینی-کلاس 202 دانشکده مهارت",
+              "units": 2,
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "day_name": "دوشنبه",
+          "classes": [
+            {
+              "course_code": "5990171998",
+              "course_name": "تجزیه و تحلیل سیستم ها",
+              "offering_code": "3160332",
+              "instructor": "ساره مردانی نجف آبادی",
+              "start": 780,
+              "end": 870,
+              "start_time": "13:00",
+              "end_time": "14:30",
+              "location": "مهارت و کارآفرینی-کلاس 114 دانشکده مهارت",
+              "units": 2,
+              "difficulty": 3
+            },
+            {
+              "course_code": "5990181603",
+              "course_name": "آزمایشگاه نرم افزارهای اداری",
+              "offering_code": "3160420",
+              "instructor": "محسن زمانیان نجف آبادی",
+              "start": 930,
+              "end": 1020,
+              "start_time": "15:30",
+              "end_time": "17:00",
+              "location": "مهارت و کارآفرینی-سایت 2 دانشکده مهارت",
+              "units": 1,
+              "difficulty": 1
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "day_name": "سه‌شنبه",
+          "classes": [
+            {
+              "course_code": "98923",
+              "course_name": "آیین زندگی (اخلاق کاربردی)",
+              "offering_code": "226388",
+              "instructor": "اکبر گلی",
+              "start": 585,
+              "end": 675,
+              "start_time": "09:45",
+              "end_time": "11:15",
+              "location": null,
+              "units": 2,
+              "difficulty": 3
+            },
+            {
+              "course_code": "5990111675",
+              "course_name": "برنامه‌نویسی مبتنی بر وب",
+              "offering_code": "3160458",
+              "instructor": "امین دلیری",
+              "start": 795,
+              "end": 930,
+              "start_time": "13:15",
+              "end_time": "15:30",
+              "location": "مهارت و کارآفرینی-سایت 2 دانشکده مهارت",
+              "units": 2,
+              "difficulty": 2
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "day_name": "پنجشنبه",
+          "classes": [
+            {
+              "course_code": "5990181263",
+              "course_name": "برنامه نویسی موبایل 2",
+              "offering_code": "3160455",
+              "instructor": "مهدی فرهانی",
+              "start": 615,
+              "end": 795,
+              "start_time": "10:15",
+              "end_time": "13:15",
+              "location": "مهارت و کارآفرینی-سایت 1 دانشکده مهارت",
+              "units": 2,
+              "difficulty": 2
+            },
+            {
+              "course_code": "5990181277",
+              "course_name": "مباحث ویژه در برنامه نویسی",
+              "offering_code": "3160456",
+              "instructor": "مهدی فرهانی",
+              "start": 795,
+              "end": 930,
+              "start_time": "13:15",
+              "end_time": "15:30",
+              "location": "مهارت و کارآفرینی-کلاس 114 دانشکده مهارت",
+              "units": 2,
+              "difficulty": 2
+            },
+            {
+              "course_code": "5990181267",
+              "course_name": "مبانی ساختمان گسسته",
+              "offering_code": "3160340",
+              "instructor": "مهدی محمدی جوزدانی",
+              "start": 930,
+              "end": 1020,
+              "start_time": "15:30",
+              "end_time": "17:00",
+              "location": "مهارت و کارآفرینی-کلاس 106 دانشکده مهارت",
+              "units": 2,
+              "difficulty": 3
+            }
+          ]
+        }
+      ],
+      "coordination_courses": [
+        {
+          "course_code": "5990114704",
+          "course_name": "پروژه",
+          "units": 2,
+          "offering_code": "3160500",
+          "instructor": "محمدرضا فرقانی",
+          "note": "فاقد زمان‌بندی کلاس؛ برای هماهنگی با مدیر گروه و استاد"
+        },
+        {
+          "course_code": "5990156372",
+          "course_name": "کارآموزی",
+          "units": 2,
+          "offering_code": "3160525",
+          "instructor": "محمدرضا فرقانی",
+          "note": "فاقد زمان‌بندی کلاس؛ برای هماهنگی با مدیر گروه و استاد"
+        }
+      ],
+      "selected_courses": [
+        {
+          "course_code": "5990171998",
+          "course_name": "تجزیه و تحلیل سیستم ها",
+          "units": 2,
+          "offering_code": "3160332",
+          "instructor": "ساره مردانی نجف آبادی",
+          "course_type": "specialized",
+          "is_general": false,
+          "is_coordination": false
+        },
+        {
+          "course_code": "5990181267",
+          "course_name": "مبانی ساختمان گسسته",
+          "units": 2,
+          "offering_code": "3160340",
+          "instructor": "مهدی محمدی جوزدانی",
+          "course_type": "specialized",
+          "is_general": false,
+          "is_coordination": false
+        },
+        {
+          "course_code": "5990111675",
+          "course_name": "برنامه‌نویسی مبتنی بر وب",
+          "units": 2,
+          "offering_code": "3160458",
+          "instructor": "امین دلیری",
+          "course_type": "specialized",
+          "is_general": false,
+          "is_coordination": false
+        },
+        {
+          "course_code": "5990181603",
+          "course_name": "آزمایشگاه نرم افزارهای اداری",
+          "units": 1,
+          "offering_code": "3160420",
+          "instructor": "محسن زمانیان نجف آبادی",
+          "course_type": "base",
+          "is_general": false,
+          "is_coordination": false
+        },
+        {
+          "course_code": "5990181263",
+          "course_name": "برنامه نویسی موبایل 2",
+          "units": 2,
+          "offering_code": "3160455",
+          "instructor": "مهدی فرهانی",
+          "course_type": "specialized",
+          "is_general": false,
+          "is_coordination": false
+        },
+        {
+          "course_code": "5990181265",
+          "course_name": "برنامه نویسی سخت افزار",
+          "units": 2,
+          "offering_code": "3160451",
+          "instructor": "محمدرضا فرقانی",
+          "course_type": "specialized",
+          "is_general": false,
+          "is_coordination": false
+        },
+        {
+          "course_code": "5990181277",
+          "course_name": "مباحث ویژه در برنامه نویسی",
+          "units": 2,
+          "offering_code": "3160456",
+          "instructor": "مهدی فرهانی",
+          "course_type": "optional-selective",
+          "is_general": false,
+          "is_coordination": false
+        },
+        {
+          "course_code": "5990108189",
+          "course_name": "امنیت شبکه",
+          "units": 2,
+          "offering_code": "3169405",
+          "instructor": "سعید نصری",
+          "course_type": "optional-selective",
+          "is_general": false,
+          "is_coordination": false
+        },
+        {
+          "course_code": "5990114704",
+          "course_name": "پروژه",
+          "units": 2,
+          "offering_code": "3160500",
+          "instructor": "محمدرضا فرقانی",
+          "course_type": "specialized",
+          "is_general": false,
+          "is_coordination": true
+        },
+        {
+          "course_code": "5990156372",
+          "course_name": "کارآموزی",
+          "units": 2,
+          "offering_code": "3160525",
+          "instructor": "محمدرضا فرقانی",
+          "course_type": "specialized",
+          "is_general": false,
+          "is_coordination": true
+        },
+        {
+          "course_code": "90128",
+          "course_name": "دانش خانواده و جمعیت",
+          "units": 2,
+          "offering_code": "226028",
+          "instructor": "سیدمهدی موسویان نجف آبادی",
+          "course_type": "general",
+          "is_general": true,
+          "is_coordination": false
+        },
+        {
+          "course_code": "98923",
+          "course_name": "آیین زندگی (اخلاق کاربردی)",
+          "units": 2,
+          "offering_code": "226388",
+          "instructor": "اکبر گلی",
+          "course_type": "general",
+          "is_general": true,
+          "is_coordination": false
+        },
+        {
+          "course_code": "99073",
+          "course_name": "اندیشه های امامین انقلاب اسلامی و وصایای حضرت امام خمینی(ره)",
+          "units": 1,
+          "offering_code": "226006",
+          "instructor": "بهرام منتظری",
+          "course_type": "general",
+          "is_general": true,
+          "is_coordination": false
+        }
+      ],
+      "metrics": {
+        "gaps": [
+          15,
+          0,
+          45,
+          60,
+          120,
+          0,
+          0
+        ],
+        "daily_load": {
+          "1": 4,
+          "2": 2,
+          "3": 2,
+          "5": 3
+        },
+        "heavy_days": 2,
+        "max_gap_minutes": 120,
+        "total_gap_minutes": 240
+      }
+    }
+  ],
+  "warnings": [
+    {
+      "code": "long_breaks_in_schedule",
+      "preferred_max_gap_minutes": 30,
+      "actual_max_gap_minutes": 120,
+      "message": "فاصله 30 دقیقه‌ای به‌عنوان ترجیح در نظر گرفته شد، نه شرط حذف کلاس؛ در یکی از برنامه‌ها فاصله بین دو کلاس تا 120 دقیقه است."
+    }
+  ],
+  "meta": {
+    "candidate_courses": 19,
+    "courses_with_usable_offerings_in_time_window": 19,
+    "maximum_possible_units_before_timetable_conflicts": 24,
+    "last_term_rule": "ترم آخر در صورت اعلام دانشجو یا کمتر بودن واحدهای الزامی باقی‌مانده از ۲۶ واحد فعال می‌شود.",
+    "returned_plans": 2,
+    "general_course_limit": 3,
+    "requested_max_gap_minutes": 30,
+    "gap_policy": "حداکثر فاصله درخواستی یک ترجیح نرم است؛ تداخل زمانی واقعی ممنوع است اما فاصله طولانی با جریمه امتیازی مدیریت می‌شود.",
+    "bridging_course_rule": "سه درس جبرانی فقط برای دیپلم‌های غیر از فنی‌وحرفه‌ای نرم‌افزار الزامی‌اند.",
+    "unscheduled_course_rule": "پروژه و کارآموزی فقط از ترم چهارم و پس از پاس کردن حداقل ۵۰ واحد قابل انتخاب‌اند.",
+    "unit_target_rule": "ابتدا هدف دقیق جست‌وجو می‌شود؛ اگر با داده‌های فعلی شدنی نباشد، بالاترین مجموع واحد معتبر به‌عنوان پیشنهاد جایگزین همراه با کمبود واحد گزارش می‌شود.",
+    "note": "این خروجی پیشنهاد برنامه است و ثبت‌نام قطعی یا تضمین ظرفیت کلاس محسوب نمی‌شود."
+  }
+}

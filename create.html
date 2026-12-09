@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ساخت برنامه | ترمیو</title>
+  <meta name="description" content="ساخت برنامه هفتگی تحصیلی بدون تداخل زمانی در سامانه ترمیو.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="logo">T</span>
+        <span class="brand-text">
+          <span class="name">ترمیو</span>
+          <span class="sub">سامانه برنامه‌ریزی تحصیلی</span>
+        </span>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="create.html" class="active">ساخت برنامه</a>
+        <a href="index.html#how">نحوه کارکرد</a>
+        <a href="index.html#faq">سوالات رایج</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="منو">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div class="container">
+        <h1>ساخت برنامه تحصیلی</h1>
+        <p>اطلاعات تحصیلی خود را در چهار مرحله وارد کنید تا سامانه تا سه گزینه برنامه بدون تداخل زمانی برای شما تولید کند.</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="form-layout">
+        <!-- Form card -->
+        <div class="form-card">
+          <!-- Stepper -->
+          <div class="stepper" id="stepper">
+            <div class="step-item active" data-step="1">
+              <div class="circle">۱</div>
+              <span>اطلاعات هویتی</span>
+            </div>
+            <div class="step-item" data-step="2">
+              <div class="circle">۲</div>
+              <span>ترجیحات زمانی</span>
+            </div>
+            <div class="step-item" data-step="3">
+              <div class="circle">۳</div>
+              <span>سوابق تحصیلی</span>
+            </div>
+            <div class="step-item" data-step="4">
+              <div class="circle">۴</div>
+              <span>دشواری و بررسی</span>
+            </div>
+          </div>
+
+          <form id="scheduleForm" novalidate>
+            <!-- ===== STEP 1: Identity ===== -->
+            <div class="form-body">
+              <div class="step-panel active" data-panel="1">
+                <h2>اطلاعات هویتی و تحصیلی</h2>
+                <p class="step-desc">اطلاعات اولیه برای شناسایی وضعیت تحصیلی شما وارد می‌شود.</p>
+
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="first_name">نام <span class="req">*</span></label>
+                    <input type="text" id="first_name" name="first_name" placeholder="مثلاً: حسین" required>
+                    <div class="error-text">نام را وارد کنید.</div>
+                  </div>
+                  <div class="field">
+                    <label for="last_name">نام خانوادگی <span class="req">*</span></label>
+                    <input type="text" id="last_name" name="last_name" placeholder="مثلاً: حیدری" required>
+                    <div class="error-text">نام خانوادگی را وارد کنید.</div>
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  <div class="field">
+                    <label>جنسیت <span class="req">*</span></label>
+                    <div class="chip-group" id="genderGroup">
+                      <div class="chip">
+                        <input type="radio" name="gender" id="gender_m" value="male" checked>
+                        <label for="gender_m">آقا</label>
+                      </div>
+                      <div class="chip">
+                        <input type="radio" name="gender" id="gender_f" value="female">
+                        <label for="gender_f">خانم</label>
+                      </div>
+                    </div>
+                    <div class="hint">برای انتخاب دروس عمومی مناسب (مانند تربیت بدنی) استفاده می‌شود.</div>
+                  </div>
+
+                  <div class="field">
+                    <label for="current_term">ترم جاری <span class="req">*</span></label>
+                    <select id="current_term" name="current_term" required>
+                      <option value="1">ترم ۱</option>
+                      <option value="2">ترم ۲</option>
+                      <option value="3">ترم ۳</option>
+                      <option value="4" selected>ترم ۴</option>
+                      <option value="5">ترم ۵</option>
+                      <option value="6">ترم ۶</option>
+                    </select>
+                    <div class="hint">ترم جاری شما (حداکثر تا ترم ۶).</div>
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="diploma_type">نوع دیپلم <span class="req">*</span></label>
+                    <select id="diploma_type" name="diploma_type" required>
+                      <option value="technical_software" selected>فنی‌وحرفه‌ای — نرم‌افزار</option>
+                      <option value="academic">نظری (انسانی، تجربی، ریاضی و...)</option>
+                    </select>
+                    <div class="hint">برای دیپلم‌های غیر فنی‌وحرفه‌ای، سه درس جبرانی الزامی است.</div>
+                  </div>
+
+                  <div class="field">
+                    <label>ترم آخر</label>
+                    <div class="switch-row">
+                      <div class="lbl">
+                        آیا این ترم آخر شماست؟
+                        <small>در صورت فعال‌سازی، فهرست دروس باقی‌مانده دریافت می‌شود.</small>
+                      </div>
+                      <label class="switch">
+                        <input type="checkbox" id="is_last_term" name="is_last_term">
+                        <span class="slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-footer">
+                  <span class="progress-note">مرحله ۱ از ۴</span>
+                  <div>
+                    <button type="button" class="btn btn-primary" data-next>مرحله بعد ←</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== STEP 2: Time preferences ===== -->
+              <div class="step-panel" data-panel="2">
+                <h2>ترجیحات زمانی و بار درسی</h2>
+                <p class="step-desc">محدودیت‌های زمانی حضور در دانشگاه و حداکثر بار درسی موردنظر خود را مشخص کنید.</p>
+
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="days_per_week">تعداد روز حضور در هفته <span class="req">*</span></label>
+                    <select id="days_per_week" name="days_per_week" required>
+                      <option value="1">۱ روز</option>
+                      <option value="2">۲ روز</option>
+                      <option value="3">۳ روز</option>
+                      <option value="4" selected>۴ روز</option>
+                      <option value="5">۵ روز</option>
+                      <option value="6">۶ روز</option>
+                    </select>
+                    <div class="hint">جمعه تعطیل است؛ کسی که بالای ۱۲ واحد بردارد نمی‌تواند در یک روز حضور یابد.</div>
+                  </div>
+
+                  <div class="field">
+                    <label for="max_units">حداکثر واحد <span class="req">*</span></label>
+                    <div class="range-wrap">
+                      <input type="range" id="max_units_range" min="6" max="24" step="1" value="18">
+                      <span class="value" id="max_units_val">۱۸</span>
+                    </div>
+                    <input type="hidden" id="max_units" name="max_units" value="18">
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="earliest_time">ساعت شروع حضور <span class="req">*</span></label>
+                    <input type="time" id="earliest_time" name="earliest_time" value="08:00" required>
+                    <div class="hint">معمولاً دانشگاه از ساعت ۸:۰۰ صبح آغاز می‌شود.</div>
+                  </div>
+                  <div class="field">
+                    <label for="latest_time">ساعت پایان حضور <span class="req">*</span></label>
+                    <input type="time" id="latest_time" name="latest_time" value="17:00" required>
+                    <div class="hint">معمولاً دانشگاه تا ساعت ۱۸:۰۰ فعال است.</div>
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="max_gap_minutes">حداکثر فاصله میان کلاس‌ها (دقیقه) <span class="req">*</span></label>
+                    <div class="range-wrap">
+                      <input type="range" id="max_gap_range" min="0" max="120" step="5" value="30">
+                      <span class="value" id="max_gap_val">۳۰</span>
+                    </div>
+                    <input type="hidden" id="max_gap_minutes" name="max_gap_minutes" value="30">
+                    <div class="hint">این مقدار ترجیح نرم است؛ فاصله طولانی‌تر با جریمه امتیازی مدیریت می‌شود.</div>
+                  </div>
+
+                  <div class="field">
+                    <label for="max_general_courses">حداکثر درس عمومی در این ترم <span class="req">*</span></label>
+                    <select id="max_general_courses" name="max_general_courses" required>
+                      <option value="0">۰ درس</option>
+                      <option value="1">۱ درس</option>
+                      <option value="2" selected>۲ درس</option>
+                      <option value="3">۳ درس</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-footer">
+                  <span class="progress-note">مرحله ۲ از ۴</span>
+                  <div>
+                    <button type="button" class="btn btn-ghost" data-prev>→ مرحله قبل</button>
+                    <button type="button" class="btn btn-primary" data-next>مرحله بعد ←</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== STEP 3: Academic record ===== -->
+              <div class="step-panel" data-panel="3">
+                <h2>سوابق تحصیلی</h2>
+                <p class="step-desc" id="step3Desc">دروس پاس‌شده، تجدیدشده و درس‌های موردنظر خود را از فهرست دروس انتخاب کنید.</p>
+
+                <!-- Passed courses (hidden in last-term mode) -->
+                <div class="field" id="passedField">
+                  <label>دروس پاس‌شده <small style="color:var(--text-muted); font-weight:500;">(اختیاری)</small></label>
+                  <div class="course-picker" data-picker="passed">
+                    <div class="cp-head">
+                      <input type="text" placeholder="جستجو بر اساس نام یا کد درس..." data-cp-search>
+                      <select data-cp-filter>
+                        <option value="">همه نوع‌ها</option>
+                        <option value="specialized">تخصصی</option>
+                        <option value="base">پایه</option>
+                        <option value="general-course">عمومی</option>
+                        <option value="optional-selective">اختیاری-تخصصی</option>
+                        <option value="pre-university">پیش‌نیاز دانشگاهی</option>
+                        <option value="compensatory">جبرانی</option>
+                        <option value="general-skill">مهارت عمومی</option>
+                      </select>
+                    </div>
+                    <div class="cp-list" data-cp-list></div>
+                  </div>
+                  <div class="picked-summary" data-picked="passed"></div>
+                </div>
+
+                <!-- Last-term remaining courses (shown only in last-term mode) -->
+                <div class="field" id="remainingField" style="display:none;">
+                  <label>دروس باقی‌مانده <span class="req">*</span></label>
+                  <div class="hint" style="margin-bottom:8px;">چون ترم آخر را اعلام کرده‌اید، دروس باقی‌مانده خود را انتخاب کنید. دروس باقی‌مانده به‌جای دروس پاس‌شده برای سامانه ارسال می‌شوند.</div>
+                  <div class="course-picker" data-picker="remaining">
+                    <div class="cp-head">
+                      <input type="text" placeholder="جستجو..." data-cp-search>
+                      <select data-cp-filter>
+                        <option value="">همه نوع‌ها</option>
+                        <option value="specialized">تخصصی</option>
+                        <option value="base">پایه</option>
+                        <option value="general-course">عمومی</option>
+                        <option value="optional-selective">اختیاری-تخصصی</option>
+                      </select>
+                    </div>
+                    <div class="cp-list" data-cp-list></div>
+                  </div>
+                  <div class="picked-summary" data-picked="remaining"></div>
+                </div>
+
+                <!-- Failed courses -->
+                <div class="field">
+                  <label>دروس تجدیدشده <small style="color:var(--text-muted); font-weight:500;">(اختیاری)</small></label>
+                  <div class="course-picker" data-picker="failed">
+                    <div class="cp-head">
+                      <input type="text" placeholder="جستجو..." data-cp-search>
+                      <select data-cp-filter>
+                        <option value="">همه نوع‌ها</option>
+                        <option value="specialized">تخصصی</option>
+                        <option value="base">پایه</option>
+                        <option value="general-course">عمومی</option>
+                        <option value="optional-selective">اختیاری-تخصصی</option>
+                        <option value="pre-university">پیش‌نیاز دانشگاهی</option>
+                        <option value="compensatory">جبرانی</option>
+                        <option value="general-skill">مهارت عمومی</option>
+                      </select>
+                    </div>
+                    <div class="cp-list" data-cp-list></div>
+                  </div>
+                  <div class="picked-summary" data-picked="failed"></div>
+                </div>
+
+                <!-- Required courses -->
+                <div class="field">
+                  <label>دروس موردنظر <small style="color:var(--text-muted); font-weight:500;">(اختیاری — درسی که حتماً می‌خواهید بردارید)</small></label>
+                  <div class="course-picker" data-picker="required">
+                    <div class="cp-head">
+                      <input type="text" placeholder="جستجو..." data-cp-search>
+                      <select data-cp-filter>
+                        <option value="">همه نوع‌ها</option>
+                        <option value="specialized">تخصصی</option>
+                        <option value="base">پایه</option>
+                        <option value="general-course">عمومی</option>
+                        <option value="optional-selective">اختیاری-تخصصی</option>
+                        <option value="pre-university">پیش‌نیاز دانشگاهی</option>
+                        <option value="compensatory">جبرانی</option>
+                        <option value="general-skill">مهارت عمومی</option>
+                      </select>
+                    </div>
+                    <div class="cp-list" data-cp-list></div>
+                  </div>
+                  <div class="picked-summary" data-picked="required"></div>
+                </div>
+
+                <div class="form-footer">
+                  <span class="progress-note">مرحله ۳ از ۴</span>
+                  <div>
+                    <button type="button" class="btn btn-ghost" data-prev>→ مرحله قبل</button>
+                    <button type="button" class="btn btn-primary" data-next>مرحله بعد ←</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== STEP 4: Difficulty & review ===== -->
+              <div class="step-panel" data-panel="4">
+                <h2>دشواری دروس و بررسی نهایی</h2>
+                <p class="step-desc">در صورت تمایل، می‌توانید شدت دشواری پیشنهادی دروس را تعیین کنید. این بخش اختیاری است.</p>
+
+                <div class="field">
+                  <label>شدت دشواری دروس <small style="color:var(--text-muted); font-weight:500;">(اختیاری)</small></label>
+                  <div class="hint" style="margin-bottom:8px;">اگر می‌خواهید سامانه بار درسی را سبک‌تر یا سنگین‌تر تنظیم کند، انتخاب کنید.</div>
+                  <div class="diff-grid">
+                    <label class="diff-opt light" data-diff="light">
+                      <input type="radio" name="difficulty" value="light">
+                      سبک
+                    </label>
+                    <label class="diff-opt medium sel" data-diff="medium">
+                      <input type="radio" name="difficulty" value="medium" checked>
+                      متوسط
+                    </label>
+                    <label class="diff-opt heavy" data-diff="heavy">
+                      <input type="radio" name="difficulty" value="heavy">
+                      سنگین
+                    </label>
+                  </div>
+                </div>
+
+                <div class="field" style="margin-top:20px;">
+                  <label>مرور نهایی اطلاعات</label>
+                  <div id="reviewBox" style="background:var(--azad-blue-50); border:1px solid var(--azad-blue-100); border-radius:var(--radius-sm); padding:14px; font-size:13.5px;"></div>
+                </div>
+
+                <div class="form-footer">
+                  <span class="progress-note">مرحله ۴ از ۴</span>
+                  <div>
+                    <button type="button" class="btn btn-ghost" data-prev>→ مرحله قبل</button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">ساخت برنامه</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Sidebar summary -->
+        <aside class="summary-card">
+          <h3>خلاصه درخواست</h3>
+          <div id="sideSummary">
+            <div class="s-row"><span class="k">نام:</span><span class="v muted" data-ss="name">—</span></div>
+            <div class="s-row"><span class="k">جنسیت:</span><span class="v muted" data-ss="gender">—</span></div>
+            <div class="s-row"><span class="k">ترم جاری:</span><span class="v muted" data-ss="term">—</span></div>
+            <div class="s-row"><span class="k">دیپلم:</span><span class="v muted" data-ss="diploma">—</span></div>
+            <div class="s-row"><span class="k">ترم آخر:</span><span class="v muted" data-ss="last">—</span></div>
+            <div class="s-row"><span class="k">روز/هفته:</span><span class="v muted" data-ss="days">—</span></div>
+            <div class="s-row"><span class="k">حداکثر واحد:</span><span class="v muted" data-ss="units">—</span></div>
+            <div class="s-row"><span class="k">بازه زمانی:</span><span class="v muted" data-ss="time">—</span></div>
+            <div class="s-row" id="ssRowPassed"><span class="k" id="ssLabelPassed">دروس پاس‌شده:</span><span class="v muted" data-ss="passed">۰</span></div>
+            <div class="s-row"><span class="k">دروس تجدیدشده:</span><span class="v muted" data-ss="failed">۰</span></div>
+            <div class="s-row"><span class="k">دروس موردنظر:</span><span class="v muted" data-ss="required">۰</span></div>
+          </div>
+          <div class="info-note">
+            پس از تکمیل اطلاعات، روی «ساخت برنامه» بزنید تا سامانه تا سه گزینه پیشنهادی تولید کند.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Loading -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="msg">در حال ساخت برنامه...</div>
+    <div class="sub">این عملیات ممکن است چند لحظه طول بکشد.</div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© ۱۴۰۴ ترمیو (UnitPlan) — سامانه برنامه‌ریزی هوشمند برنامه تحصیلی</div>
+      <div class="legal">
+        <a href="index.html">صفحه اصلی</a> ·
+        <a href="create.html">ساخت برنامه</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>برنامه پیشنهادی | ترمیو</title>
+  <meta name="description" content="برنامه هفتگی پیشنهادی بدون تداخل زمانی تولیدشده توسط سامانه ترمیو.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="logo">T</span>
+        <span class="brand-text">
+          <span class="name">ترمیو</span>
+          <span class="sub">سامانه برنامه‌ریزی تحصیلی</span>
+        </span>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="create.html">ساخت برنامه</a>
+        <a href="index.html#how">نحوه کارکرد</a>
+        <a href="index.html#faq">سوالات رایج</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="منو">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="result-head">
+      <div class="container">
+        <div class="head-grid">
+          <div>
+            <h1>برنامه پیشنهادی شما</h1>
+            <div class="meta" id="resultMeta">—</div>
+          </div>
+          <div class="result-actions">
+            <button class="btn btn-outline btn-sm" id="printBtn">چاپ برنامه</button>
+            <a href="create.html" class="btn btn-primary btn-sm">ساخت برنامه جدید</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" style="padding-top:24px; padding-bottom:48px;">
+      <!-- Summary strip -->
+      <div class="summary-strip" id="summaryStrip"></div>
+
+      <!-- Plan tabs -->
+      <div class="plan-tabs" id="planTabs"></div>
+
+      <!-- Warnings -->
+      <div id="warningsBox" style="margin-bottom:22px;"></div>
+
+      <!-- Plans container -->
+      <div id="plansContainer"></div>
+
+      <!-- Meta info -->
+      <div id="metaBox" style="margin-top:22px;"></div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© ۱۴۰۴ ترمیو (UnitPlan) — سامانه برنامه‌ریزی هوشمند برنامه تحصیلی</div>
+      <div class="legal">
+        <a href="index.html">صفحه اصلی</a> ·
+        <a href="create.html">ساخت برنامه</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/result.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

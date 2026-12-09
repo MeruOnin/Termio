@@ -1,0 +1,339 @@
+{
+  "schema_version": "1.0",
+  "major": "کاردانی نرم افزار کامپیوتر",
+  "courses": [
+    {
+      "course_code": "55002",
+      "course_name": "فیزیک مکانیک (پیش نیاز دانشگاهی)",
+      "term": 1,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "pre-university"
+    },
+    {
+      "course_code": "55004",
+      "course_name": "زبان انگلیسی (پیش نیاز دانشگاهی)",
+      "term": 1,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "pre-university"
+    },
+    {
+      "course_code": "55001",
+      "course_name": "ریاضیات پایه(پیش نیاز دانشگاهی)",
+      "term": 1,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "pre-university"
+    },
+    {
+      "course_code": "5990138014",
+      "course_name": "طراحی وب",
+      "term": 1,
+      "theory_units": 1,
+      "practical_units": 1,
+      "total_units": 2,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990111667",
+      "course_name": "برنامه‌سازی پیشرفته",
+      "term": 1,
+      "theory_units": 1,
+      "practical_units": 1,
+      "total_units": 2,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990134775",
+      "course_name": "سیستم عامل",
+      "term": 1,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990171998",
+      "course_name": "تجزیه و تحلیل سیستم ها",
+      "term": 1,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990114001",
+      "course_name": "پایگاه‌داده‌ها",
+      "term": 1,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990145174",
+      "course_name": "مبانی شبکه‌های کامپیوتری",
+      "term": 1,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "55100",
+      "course_name": "مبانی کامپیوتر و کارگاه (جبرانی)",
+      "term": 1,
+      "theory_units": 2,
+      "practical_units": 1,
+      "total_units": 3,
+      "course_type": "compensatory"
+    },
+    {
+      "course_code": "55113",
+      "course_name": "مبانی برنامه سازی و ویژوال بیسیک (جبرانی)",
+      "term": 1,
+      "theory_units": 3,
+      "practical_units": 0,
+      "total_units": 3,
+      "course_type": "compensatory"
+    },
+    {
+      "course_code": "55033",
+      "course_name": "آشنایی با نصب و راه اندازی کامپیوتر (جبرانی)",
+      "term": 1,
+      "theory_units": 2,
+      "practical_units": 1,
+      "total_units": 3,
+      "course_type": "compensatory"
+    },
+    {
+      "course_code": "5990181254",
+      "course_name": "بهداشت وصیانت از محیط زیست",
+      "term": 1,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "general-skill"
+    },
+    {
+      "course_code": "5990103163",
+      "course_name": "آزمایشگاه نرم‌افزارهای گرافیکی",
+      "term": 1,
+      "theory_units": 0,
+      "practical_units": 1,
+      "total_units": 1,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990106471",
+      "course_name": "اصول و فنون و مذاکره",
+      "term": 1,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "general-skill"
+    },
+    {
+      "course_code": "5990156275",
+      "course_name": "کارآفرینی",
+      "term": 1,
+      "theory_units": 1,
+      "practical_units": 1,
+      "total_units": 2,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990181267",
+      "course_name": "مبانی ساختمان گسسته",
+      "term": 1,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990181259",
+      "course_name": "برنامه نویسی موبایل 1",
+      "term": 2,
+      "theory_units": 1,
+      "practical_units": 1,
+      "total_units": 2,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990132559",
+      "course_name": "ساختمان‌داده‌ها",
+      "term": 2,
+      "theory_units": 3,
+      "practical_units": 0,
+      "total_units": 3,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990147736",
+      "course_name": "مدار منطقی",
+      "term": 2,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990111675",
+      "course_name": "برنامه‌نویسی مبتنی بر وب",
+      "term": 2,
+      "theory_units": 1,
+      "practical_units": 1,
+      "total_units": 2,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990101495",
+      "course_name": "آزمایشگاه پایگاه‌ داده‌ها",
+      "term": 2,
+      "theory_units": 0,
+      "practical_units": 2,
+      "total_units": 2,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990159901",
+      "course_name": "کارگاه شبکه های کامپیوتری",
+      "term": 2,
+      "theory_units": 0,
+      "practical_units": 1,
+      "total_units": 1,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990181288",
+      "course_name": "اینترنت اشیا",
+      "term": 2,
+      "theory_units": 1,
+      "practical_units": 1,
+      "total_units": 2,
+      "course_type": "optional-selective"
+    },
+    {
+      "course_code": "5990181263",
+      "course_name": "برنامه نویسی موبایل 2",
+      "term": 3,
+      "theory_units": 1,
+      "practical_units": 1,
+      "total_units": 2,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990181265",
+      "course_name": "برنامه نویسی سخت افزار",
+      "term": 3,
+      "theory_units": 1,
+      "practical_units": 1,
+      "total_units": 2,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990108189",
+      "course_name": "امنیت شبکه",
+      "term": 3,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "optional-selective"
+    },
+    {
+      "course_code": "5990130423",
+      "course_name": "زبان فنی",
+      "term": 3,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990181277",
+      "course_name": "مباحث ویژه در برنامه نویسی",
+      "term": 3,
+      "theory_units": 1,
+      "practical_units": 1,
+      "total_units": 2,
+      "course_type": "optional-selective"
+    },
+    {
+      "course_code": "5990181256",
+      "course_name": "کار راه شغلی",
+      "term": 3,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "base"
+    },
+    {
+      "course_code": "5990130047",
+      "course_name": "ریاضی عمومی",
+      "term": 2,
+      "theory_units": 3,
+      "practical_units": 0,
+      "total_units": 3,
+      "course_type": "base"
+    },
+    {
+      "course_code": "5990102228",
+      "course_name": "آزمایشگاه سیستم عامل",
+      "term": 3,
+      "theory_units": 0,
+      "practical_units": 1,
+      "total_units": 1,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990181603",
+      "course_name": "آزمایشگاه نرم افزارهای اداری",
+      "term": 2,
+      "theory_units": 0,
+      "practical_units": 1,
+      "total_units": 1,
+      "course_type": "base"
+    },
+    {
+      "course_code": "5990181258",
+      "course_name": "نرم افزارهای توسعه موبایل",
+      "term": 3,
+      "theory_units": 0,
+      "practical_units": 1,
+      "total_units": 1,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990155491",
+      "course_name": "هوش مصنوعی",
+      "term": 3,
+      "theory_units": 1,
+      "practical_units": 1,
+      "total_units": 2,
+      "course_type": "optional-selective"
+    },
+    {
+      "course_code": "5990114704",
+      "course_name": "پروژه",
+      "term": 4,
+      "theory_units": 0,
+      "practical_units": 2,
+      "total_units": 2,
+      "course_type": "specialized"
+    },
+    {
+      "course_code": "5990156372",
+      "course_name": "کارآموزی",
+      "term": 4,
+      "theory_units": 0,
+      "practical_units": 2,
+      "total_units": 2,
+      "course_type": "specialized"
+    }
+  ]
+}

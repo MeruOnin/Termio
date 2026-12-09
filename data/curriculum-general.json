@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "major": "کاردانی نرم افزار کامپیوتر",
+  "courses": [
+    {
+      "course_code": "90180",
+      "course_name": "زبان خارجی",
+      "term": 2,
+      "theory_units": 3,
+      "practical_units": 0,
+      "total_units": 3,
+      "course_type": "general-course"
+    },
+    {
+      "course_code": "90610",
+      "course_name": "اندیشه اسلامی 1 (مبدا ومعاد)",
+      "term": 1,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "general-course"
+    },
+    {
+      "course_code": "90029",
+      "course_name": "فارسی",
+      "term": 1,
+      "theory_units": 3,
+      "practical_units": 0,
+      "total_units": 3,
+      "course_type": "general-course"
+    },
+    {
+      "course_code": "98923",
+      "course_name": "آیین زندگی (اخلاق کاربردی)",
+      "term": 2,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "general-course"
+    },
+    {
+      "course_code": "99079",
+      "course_name": "تربیت بدنی",
+      "term": 3,
+      "theory_units": 0.5,
+      "practical_units": 0.5,
+      "total_units": 1,
+      "course_type": "general-course"
+    },
+    {
+      "course_code": "90128",
+      "course_name": "دانش خانواده و جمعیت",
+      "term": 3,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "general-course"
+    },
+    {
+      "course_code": "99083",
+      "course_name": "انس با قرآن کریم",
+      "term": 3,
+      "theory_units": 1,
+      "practical_units": 0,
+      "total_units": 1,
+      "course_type": "general-course"
+    },
+    {
+      "course_code": "99073",
+      "course_name": "اندیشه های امامین انقلاب اسلامی و وصایای حضرت امام خمینی(ره)",
+      "term": 4,
+      "theory_units": 1,
+      "practical_units": 0,
+      "total_units": 1,
+      "course_type": "general-course"
+    },
+    {
+      "course_code": "7000035438",
+      "course_name": "علوم و معارف دفاع مقدس و مقاومت",
+      "term": 4,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "general-course"
+    },
+    {
+      "course_code": "90881",
+      "course_name": "آشنایی با دفاع مقدس",
+      "term": 4,
+      "theory_units": 2,
+      "practical_units": 0,
+      "total_units": 2,
+      "course_type": "general-course"
+    }
+ ]
+}
