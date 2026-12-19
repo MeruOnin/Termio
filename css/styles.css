@@ -87,8 +87,16 @@ img { max-width: 100%; height: auto; display: block; }
   height: var(--header-h);
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
+}
+
+/* Termino logo in the header (replaces the old "T" badge + university/faculty logos) */
+.brand-logo {
+  height: 40px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .brand {
@@ -97,6 +105,8 @@ img { max-width: 100%; height: auto; display: block; }
   gap: 10px;
   color: var(--azad-blue-dark);
   font-weight: 700;
+  flex: 1;
+  min-width: 0;
 }
 
 .brand .logo {
@@ -415,24 +425,115 @@ main {
 
 /* ---------- Footer ---------- */
 .site-footer {
-  background: var(--azad-white);
-  border-top: 1px solid var(--azad-line);
-  padding: 26px 16px;
-  color: var(--text-muted);
+  background: linear-gradient(180deg, var(--azad-blue-50), #fff);
+  border-top: 3px solid var(--azad-blue);
+  padding: 32px 16px 18px;
+  color: var(--text-body);
   font-size: 13.5px;
   margin-top: auto;
 }
 .site-footer .footer-inner {
   max-width: var(--container);
   margin: 0 auto;
+}
+.site-footer .footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.3fr;
+  gap: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--azad-line);
+  margin-bottom: 14px;
+}
+.footer-col h4 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: var(--azad-blue-dark);
+  font-weight: 800;
+}
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.footer-col a { color: var(--text-body); text-decoration: none; }
+.footer-col a:hover { color: var(--azad-blue); text-decoration: underline; }
+.footer-brand .footer-logo-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 18px;
+  padding: 18px 16px;
+  background: #fff;
+  border: 1px solid var(--azad-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.ftr-logo {
+  height: 120px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  background: #fff;
+  flex-shrink: 0;
+  padding: 4px;
+}
+.footer-brand .footer-logo-row .logo-sep {
+  width: 1px;
+  align-self: stretch;
+  background: linear-gradient(180deg, transparent, var(--azad-line), transparent);
+  margin: 8px 0;
+}
+.footer-brand .footer-title {
+  margin: 4px 0 2px;
+  font-size: 16px;
+  color: var(--azad-blue-dark);
+  font-weight: 800;
+}
+.footer-brand .footer-sub {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--azad-blue);
+  font-weight: 600;
+}
+.footer-brand .footer-tag {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.contact-list li {
+  line-height: 1.7;
+  font-size: 13px;
+}
+.contact-list .ci-label {
+  color: var(--azad-blue-dark);
+  font-weight: 700;
+  margin-left: 4px;
+}
+.footer-bottom {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px 16px;
   align-items: center;
   justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--text-muted);
 }
-.site-footer a { color: var(--text-body); }
 .site-footer .legal { color: var(--text-muted); }
+.site-footer .legal a { color: var(--text-muted); margin: 0 2px; }
+
+@media (max-width: 720px) {
+  .site-footer .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .ftr-logo { height: 84px; max-width: 100px; }
+  .footer-brand .footer-logo-row { gap: 18px; padding: 14px 10px; }
+}
 
 /* ============================================================
    FORM PAGE
@@ -717,6 +818,51 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 }
 .course-row .cbox::after { content: '✓'; opacity: 0; }
 .course-row.selected .cbox::after { opacity: 1; }
+
+/* Disabled (unit-cap reached) course row */
+.course-row.is-disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  background: repeating-linear-gradient(45deg, #fafafa, #fafafa 6px, #f3f3f3 6px, #f3f3f3 12px);
+}
+.course-row.is-disabled:hover { background: repeating-linear-gradient(45deg, #fafafa, #fafafa 6px, #f3f3f3 6px, #f3f3f3 12px); }
+.course-row.is-disabled .cbox { border-style: dashed; background: #f0f0f0; }
+
+/* Unit meter (shown above the "remaining" picker list) */
+.cp-unit-meter {
+  padding: 10px 12px 12px;
+  background: linear-gradient(180deg, var(--azad-blue-50), #fff);
+  border-bottom: 1px solid var(--azad-line);
+}
+.cp-um-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.cp-um-label { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+.cp-um-val { font-size: 13.5px; font-weight: 800; color: var(--azad-blue-dark); }
+.cp-um-val.is-cap { color: var(--ok); }
+.cp-um-bar {
+  height: 8px;
+  background: var(--azad-blue-100);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.cp-um-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--azad-blue), var(--azad-blue-dark));
+  border-radius: 999px;
+  transition: width .25s ease;
+}
+.cp-um-fill.is-cap { background: linear-gradient(90deg, var(--ok), #1f9d57); }
+.cp-um-fill.is-over { background: linear-gradient(90deg, var(--warn), #d97706); }
+.cp-um-hint {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--ok);
+  font-weight: 600;
+}
 .course-row .c-info { flex: 1; min-width: 0; }
 .course-row .c-name { font-weight: 600; color: var(--text-strong); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .course-row .c-meta { color: var(--text-muted); font-size: 11.5px; }
@@ -737,6 +883,44 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
   color: var(--text-muted);
   flex-shrink: 0;
 }
+
+/* Mobile: vertical layout so long course names are fully readable.
+   The checkbox stays on the right; the name + meta wrap full-width;
+   units/type tags sit on a second row under the name. */
+@media (max-width: 640px) {
+  .course-row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 6px 8px;
+    padding: 11px 10px;
+  }
+  .course-row .cbox {
+    order: 3;
+    width: 22px; height: 22px;
+    margin-top: 1px;
+  }
+  .course-row .c-info {
+    order: 1;
+    flex: 1 1 calc(100% - 34px);
+    min-width: 0;
+  }
+  .course-row .c-name {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    word-break: break-word;
+    line-height: 1.45;
+    font-size: 14px;
+  }
+  .course-row .c-meta {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+  }
+  .course-row .c-units { order: 2; font-size: 11px; padding: 2px 8px; }
+  .course-row .c-type { order: 4; font-size: 10px; }
+}
+
 .type-specialized { background: #e7eff9 !important; color: var(--azad-blue-dark) !important; }
 .type-general { background: #f1ecfb !important; color: #5a3a9e !important; }
 .type-base { background: #e6f3ee !important; color: var(--ok) !important; }
@@ -773,6 +957,17 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
   line-height: 1;
 }
 .picked-summary .pill .x:hover { background: rgba(255,255,255,.4); }
+.picked-summary .picked-count {
+  width: 100%;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--azad-blue-dark);
+  background: var(--azad-blue-50, #eef4fb);
+  border: 1px solid var(--azad-line);
+  border-radius: var(--radius-sm, 8px);
+  padding: 6px 10px;
+  margin-bottom: 2px;
+}
 
 /* Difficulty overrides */
 .diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -1058,6 +1253,105 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
   padding: 0 14px;
 }
 
+/* ---------- Mobile plan carousel (swipe between plans) ----------
+   On desktop the plans stack vertically (default).
+   On mobile (<=640px) the container becomes a horizontal scroll-snap
+   carousel where each plan is one full-width "page". No page reload. */
+
+/* Carousel nav: hidden on desktop, shown on mobile */
+.plan-carousel-nav {
+  display: none;
+}
+.pc-nav-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--azad-line);
+  background: #fff;
+  color: var(--azad-blue-dark);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all .15s;
+  display: grid;
+  place-items: center;
+}
+.pc-nav-btn:hover:not(:disabled) {
+  background: var(--azad-blue);
+  color: #fff;
+  border-color: var(--azad-blue);
+}
+.pc-nav-btn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+.pc-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--azad-blue-dark);
+}
+.pc-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--azad-line);
+  transition: all .2s;
+}
+.pc-dot.active {
+  width: 22px;
+  border-radius: 999px;
+  background: var(--azad-blue);
+}
+
+@media (max-width: 640px) {
+  /* Show carousel nav, hide the desktop jump-bar */
+  .plan-carousel-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 4px 0 14px;
+    position: sticky;
+    top: 56px;
+    z-index: 30;
+    background: var(--azad-paper);
+    padding: 8px 4px;
+    border-bottom: 1px solid var(--azad-line);
+  }
+  .plan-tabs { display: none; }
+
+  /* Turn the plans container into a horizontal snap carousel */
+  .plans-carousel {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    gap: 0;
+    margin: 0 -16px;
+    padding: 0 16px 16px;
+    scroll-padding-left: 16px;
+    scroll-padding-right: 16px;
+  }
+  .plans-carousel::-webkit-scrollbar { display: none; }
+  .plans-carousel { scrollbar-width: none; }
+
+  .plans-carousel .plan-section {
+    flex: 0 0 calc(100% - 8px);
+    min-width: calc(100% - 8px);
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    margin-bottom: 0;
+    padding: 0 4px;
+  }
+  /* The separator is meaningless in paged carousel mode */
+  .plans-carousel .plan-separator { display: none; }
+}
+
 /* Weekly grid */
 .week-grid {
   background: #fff;
@@ -1256,6 +1550,88 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
   border: 1px solid var(--azad-line);
 }
 
+/* ----- Mobile day-tabs (switch days without scrolling) ----- */
+.day-tabs-strip {
+  display: none; /* shown only on mobile via media query below */
+}
+.day-panels { display: none; }
+.day-panel { display: none; }
+.day-panel.is-active {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--azad-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.day-panel .dc-head {
+  background: var(--azad-blue);
+  color: #fff;
+  padding: 12px 14px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.day-panel .dc-head .cnt { background: rgba(255,255,255,.2); padding: 2px 9px; border-radius: 999px; font-size: 11px; }
+.day-panel .dc-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+
+@media (max-width: 640px) {
+  /* Hide the legacy vertical day-card stack on mobile; show day tabs instead */
+  .day-card { display: none; }
+
+  /* Show the day-tab strip + panels */
+  .day-tabs-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 0 10px;
+    margin-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .day-tabs-strip::-webkit-scrollbar { display: none; }
+  .day-tab {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--azad-line);
+    background: #fff;
+    color: var(--text-body);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .day-tab .day-tab-cnt {
+    background: var(--azad-blue-50);
+    color: var(--azad-blue-dark);
+    border-radius: 999px;
+    padding: 0 7px;
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 18px;
+    text-align: center;
+  }
+  .day-tab.is-active {
+    background: var(--azad-blue);
+    color: #fff;
+    border-color: var(--azad-blue);
+    box-shadow: var(--shadow-sm);
+  }
+  .day-tab.is-active .day-tab-cnt {
+    background: rgba(255,255,255,.25);
+    color: #fff;
+  }
+  .day-panels { display: block; }
+}
+
 /* Coordination card */
 .coord-card {
   background: var(--warn-bg);
@@ -1360,6 +1736,12 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
   .main-nav a { padding: 12px 14px; }
   .nav-toggle { display: grid; place-items: center; }
 
+  /* Compact header on mobile: smaller Termino logo + text */
+  .brand-logo { height: 30px; max-width: 130px; }
+  .brand .brand-text .name { font-size: 15px; }
+  .brand .brand-text .sub { font-size: 10px; }
+  .brand .logo { width: 30px; height: 30px; font-size: 14px; border-radius: 8px; }
+
   .features { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
   .cta-band { flex-direction: column; align-items: flex-start; padding: 26px; }
@@ -1388,9 +1770,121 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 
 /* Print */
 @media print {
-  .site-header, .site-footer, .result-actions, .plan-tabs { display: none !important; }
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  /* Hide everything that is not a plan: chrome, nav, summaries, warnings, meta */
+  .site-header, .site-footer, .result-actions, .plan-tabs,
+  .plan-carousel-nav, #warningsBox, #metaBox, #summaryStrip,
+  .result-head, .toast, .nav-toggle { display: none !important; }
+
   body { background: #fff; }
-  .week-grid, .courses-block { box-shadow: none; }
-  .plan-section { page-break-after: always; }
-  .plan-separator { display: none; }
+
+  /* Only print the first 3 plans; the rest are removed entirely so they
+     cannot create phantom page breaks. */
+  .plan-section:nth-child(n+4) { display: none !important; }
+  .plan-section:nth-child(n+4) * { page-break: auto !important; break: auto !important; }
+
+  /* Reset plan layout for print: stack normally, no carousel scroll */
+  .plans-carousel {
+    display: block !important;
+    flex-direction: column !important;
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .plans-carousel .plan-section {
+    flex: none !important;
+    min-width: 0 !important;
+    width: auto !important;
+    scroll-snap-align: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    margin: 0 !important;
+  }
+  .plan-section:last-of-type { margin: 0 !important; border: none !important; }
+  /* Last visible plan must not emit any trailing page break */
+  .plan-section:nth-of-type(3) { page-break-after: auto !important; break-after: auto !important; }
+  .plan-section:nth-of-type(3) .print-courses { page-break-after: auto !important; break-after: auto !important; }
+
+  /* Inside a plan: hide coordination, metrics and the separator.
+     Page 1 = schedule (header + week grid), Page 2 = selected courses. */
+  .plan-section .coord-card,
+  .plan-section .courses-block:not(.print-courses),
+  .plan-separator,
+  .plan-section .day-list,
+  .plan-section .day-tabs-strip,
+  .plan-section .day-panels {
+    display: none !important;
+  }
+
+  /* Force the week-grid table view in print (even on narrow screens) */
+  .plan-section .week-grid-wrap { display: block !important; overflow: visible !important; }
+  .plan-section .week-grid {
+    display: block !important;
+    border: 1px solid #ccc;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  /* Keep a little inner padding but let the grid fill the page */
+  .plan-section .week-grid > div { padding: 8px !important; }
+  .plan-section .week-grid-view {
+    display: grid !important;
+    min-width: 0 !important;
+    font-size: 14px;
+    /* Fill the landscape page: 22 time rows + 1 header row fit with margin */
+    grid-auto-rows: 21px !important;
+  }
+  /* Keep the plan header with the grid; force the selected-courses table onto
+     the page after the grid. */
+  .plan-section .plan-section-head { page-break-after: avoid; break-after: avoid; }
+  .plan-section .week-grid { page-break-after: avoid; break-after: avoid; }
+  .plan-section .print-courses { page-break-before: always; break-before: page; page-break-after: avoid; break-after: avoid; }
+  /* Each visible plan starts on a fresh page. Only apply between the first 3
+     plans (the rest are hidden anyway), to avoid a trailing blank page. */
+  .plan-section:nth-child(-n+3) + .plan-section:nth-child(-n+3) {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* Large, readable week grid that fills the page on any device */
+  .wgv-day-head { font-size: 16px !important; padding: 5px !important; line-height: 1.2 !important; }
+  .wgv-time { font-size: 13px !important; padding: 1px !important; line-height: 1.1 !important; min-height: 0 !important; font-weight: 700 !important; }
+  .wgv-slot { min-height: 0 !important; line-height: 1 !important; }
+  .wgv-class {
+    font-size: 13px !important;
+    padding: 3px 5px !important;
+    margin: 1px !important;
+    line-height: 1.25 !important;
+    border-radius: 4px !important;
+    overflow: hidden !important;
+  }
+  .wgv-class .wgv-name { font-size: 14px !important; margin-bottom: 1px !important; line-height: 1.2 !important; font-weight: 800 !important; }
+  .wgv-class .wgv-time-s { font-size: 12px !important; line-height: 1.15 !important; font-weight: 700 !important; }
+  .wgv-class .wgv-loc { font-size: 11px !important; line-height: 1.15 !important; }
+  .wgv-class .wgv-diff { width: 8px !important; height: 8px !important; top: 4px !important; left: 4px !important; }
+  /* Plan header — prominent */
+  .plan-section-head { padding: 12px 16px !important; }
+  .plan-section-head .ps-title { font-size: 28px !important; margin: 3px 0 !important; }
+  .plan-section-head .ps-eyebrow { font-size: 16px !important; font-weight: 700 !important; }
+  .plan-section-head .meta-pill { font-size: 16px !important; padding: 5px 14px !important; }
+
+  /* Selected-courses page — fill the page with a big, readable table */
+  .courses-block { box-shadow: none !important; padding: 14px 18px !important; }
+  .courses-block h3 { font-size: 22px !important; margin: 0 0 12px !important; }
+  .courses-table { min-width: 0 !important; font-size: 14px; width: 100% !important; }
+  .courses-table th, .courses-table td { padding: 5px 12px !important; }
+  .courses-table th { font-size: 15px !important; }
+  .courses-table .tag { font-size: 12px !important; padding: 3px 8px !important; }
+  .courses-table-wrap { overflow: visible !important; }
+  /* Keep the whole selected-courses table on one page */
+  .print-courses .courses-table-wrap { page-break-inside: avoid; break-inside: avoid; }
+
+  /* Avoid breaking inside a class block or a table row */
+  .wgv-class, .day-class, .courses-table tr { break-inside: avoid; }
 }

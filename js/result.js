@@ -107,7 +107,7 @@
           </a>`;
       }).join('');
 
-    // Smooth scroll on click + active highlight via IntersectionObserver
+    // Smooth scroll on click (desktop only — carousel handles mobile).
     tabs.querySelectorAll('.plan-tab').forEach(t => {
       t.addEventListener('click', (e) => {
         e.preventDefault();
@@ -120,7 +120,7 @@
       });
     });
 
-    // Highlight the active tab based on scroll position
+    // Highlight the active tab based on scroll position (desktop only).
     setupScrollSpy(plans.length);
   }
 
@@ -276,13 +276,16 @@
   }
 
   // ----- Render day list (mobile) -----
+  // On mobile this becomes a horizontal day-tab strip: tapping a day shows
+  // only that day's classes (no long vertical scroll through all days).
   function renderDayList(plan) {
     const days = plan.days || [];
     if (days.length === 0) return '<p style="color:var(--text-muted);">کلاسی در این برنامه وجود ندارد.</p>';
-    return days.map(d => {
+
+    const cards = days.map(d => {
       const classes = d.classes.slice().sort((a, b) => a.start - b.start);
       return `
-        <div class="day-card">
+        <div class="day-card" data-day-idx="${days.indexOf(d)}">
           <div class="dc-head">
             <span>${d.day_name || dayName(d.day)}</span>
             <span class="cnt">${toFa(classes.length)} کلاس</span>
@@ -308,6 +311,49 @@
           </div>
         </div>`;
     }).join('');
+
+    // Tab strip + panels. The first day is active by default.
+    const tabs = days.map((d, i) => `
+      <button class="day-tab${i === 0 ? ' is-active' : ''}" data-day-tab="${i}">
+        ${d.day_name || dayName(d.day)}
+        <span class="day-tab-cnt">${toFa(d.classes.length)}</span>
+      </button>`).join('');
+
+    const panels = days.map((d, i) => `
+      <div class="day-panel${i === 0 ? ' is-active' : ''}" data-day-panel="${i}">
+        <div class="dc-head">
+          <span>${d.day_name || dayName(d.day)}</span>
+          <span class="cnt">${toFa(d.classes.length)} کلاس</span>
+        </div>
+        <div class="dc-body">
+          ${d.classes.slice().sort((a, b) => a.start - b.start).map(c => {
+            const bc = blockClass(c);
+            const isGen = bc === 'general';
+            const isLab = bc === 'lab';
+            const tag = isGen ? '<span class="dc-tag">عمومی</span>' : (isLab ? '<span class="dc-tag">آزمایشگاه</span>' : '<span class="dc-tag">تخصصی</span>');
+            return `
+              <div class="day-class ${bc}">
+                <div class="dc-name">${c.course_name} ${tag}</div>
+                <div class="dc-time">⏱ ${c.start_time} - ${c.end_time}</div>
+                <div class="dc-meta">
+                  ${c.instructor ? '👨‍🏫 ' + c.instructor : ''}
+                  ${c.location ? ' · 📍 ' + c.location : ''}
+                  ${c.units ? ' · ' + toFa(c.units) + ' واحد' : ''}
+                  ${c.difficulty ? ' · دشواری: ' + diffLabel(c.difficulty) : ''}
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+      </div>`).join('');
+
+    // day-cards (legacy vertical) is hidden; day-tabs + day-panels are the
+    // new mobile UI. Both coexist; CSS decides which shows.
+    return `
+      <div class="day-list">
+        ${cards}
+        <div class="day-tabs-strip" role="tablist">${tabs}</div>
+        <div class="day-panels">${panels}</div>
+      </div>`;
   }
 
   // ----- Render coordination courses -----
@@ -338,7 +384,7 @@
     if (cs.length === 0) return '';
     const total = cs.reduce((s, c) => s + (c.units || 0), 0);
     return `
-      <div class="courses-block">
+      <div class="courses-block print-courses">
         <h3>دروس انتخابی این برنامه <span style="font-size:13px; color:var(--text-muted); font-weight:600;">(مجموع: ${toFa(total)} واحد)</span></h3>
         <div class="courses-table-wrap">
           <table class="courses-table">
@@ -428,7 +474,7 @@
             <span class="meta-pill" style="background:var(--azad-blue); color:#fff;">امتیاز: ${toFa(Math.round(p.score || 0))}</span>
           </div>
         </div>
-        <div class="week-grid">
+        <div class="week-grid print-schedule">
           <div style="padding:16px;">
             ${renderWeekGrid(p)}
             <div class="day-list">${renderDayList(p)}</div>
@@ -488,9 +534,138 @@
   }
 
   // ----- Print -----
+  // Trim the DOM for printing: keep only the first 3 plans, drop separators and
+  // restore afterwards. This avoids phantom blank pages from hidden elements.
+  let _printStash = null;
+  window.addEventListener('beforeprint', () => {
+    const plans = Array.from(document.querySelectorAll('.plan-section'));
+    const removed = [];
+    // Remove plans after the third
+    plans.slice(3).forEach(p => { removed.push(p); p.remove(); });
+    // Remove plan separators (they don't belong in print)
+    document.querySelectorAll('.plan-separator').forEach(s => { removed.push(s); s.remove(); });
+    _printStash = removed;
+  });
+  window.addEventListener('afterprint', () => {
+    if (!_printStash) return;
+    const container = document.getElementById('plansContainer');
+    _printStash.forEach(el => container.appendChild(el));
+    _printStash = null;
+  });
   document.getElementById('printBtn').addEventListener('click', () => window.print());
 
   // ----- Init -----
+  // ----- Mobile carousel: swipe / buttons between plans -----
+  // Only active on mobile (<=640px) where the container is a scroll-snap
+  // carousel. On desktop it's a no-op.
+  let carouselState = { count: 0, current: 0, container: null };
+
+  function initCarousel(planCount) {
+    carouselState.count = planCount;
+    carouselState.container = document.getElementById('plansContainer');
+    const nav = document.getElementById('planCarouselNav');
+    const prevBtn = document.getElementById('pcPrev');
+    const nextBtn = document.getElementById('pcNext');
+    const indicator = document.getElementById('pcIndicator');
+
+    if (!nav || planCount <= 1) {
+      if (nav) nav.style.display = 'none';
+      return;
+    }
+
+    // Build indicator dots
+    indicator.innerHTML = planCount > 1
+      ? Array.from({ length: planCount }, (_, i) =>
+          `<span class="pc-dot ${i === 0 ? 'active' : ''}" data-idx="${i}"></span>`
+        ).join('') + `<span class="pc-count" style="margin-right:8px;">۱ از ${toFa(planCount)}</span>`
+      : '';
+    // Persian numerals for the count label
+    const countLabel = indicator.querySelector('.pc-count');
+    if (countLabel) countLabel.textContent = toFa(1) + ' از ' + toFa(planCount);
+
+    function updateActive(idx) {
+      carouselState.current = idx;
+      // Update dots
+      indicator.querySelectorAll('.pc-dot').forEach((d, i) =>
+        d.classList.toggle('active', i === idx)
+      );
+      if (countLabel) countLabel.textContent = toFa(idx + 1) + ' از ' + toFa(planCount);
+      // Update buttons
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === planCount - 1;
+    }
+
+    function goTo(idx) {
+      idx = Math.max(0, Math.min(planCount - 1, idx));
+      const sections = carouselState.container.querySelectorAll('.plan-section');
+      const target = sections[idx];
+      if (target) {
+        // Use scrollIntoView with inline start for carousel alignment
+        target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+      updateActive(idx);
+    }
+
+    prevBtn.addEventListener('click', () => goTo(carouselState.current - 1));
+    nextBtn.addEventListener('click', () => goTo(carouselState.current + 1));
+
+    // Track scroll position to update the active indicator
+    let scrollTimer = null;
+    carouselState.container.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const sections = carouselState.container.querySelectorAll('.plan-section');
+        const containerLeft = carouselState.container.scrollLeft;
+        const containerWidth = carouselState.container.clientWidth;
+        let activeIdx = 0;
+        let bestDist = Infinity;
+        sections.forEach((s, i) => {
+          // Distance from section center to container center
+          const sCenter = s.offsetLeft + s.offsetWidth / 2;
+          const cCenter = containerLeft + containerWidth / 2;
+          const dist = Math.abs(sCenter - cCenter);
+          if (dist < bestDist) { bestDist = dist; activeIdx = i; }
+        });
+        updateActive(activeIdx);
+      }, 80);
+    }, { passive: true });
+
+    // Keyboard arrows (RTL: ArrowLeft = next, ArrowRight = prev)
+    document.addEventListener('keydown', (e) => {
+      if (window.innerWidth > 640) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(carouselState.current + 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(carouselState.current - 1); }
+    });
+
+    // Dot click
+    indicator.querySelectorAll('.pc-dot').forEach(d => {
+      d.addEventListener('click', () => goTo(+d.dataset.idx));
+    });
+
+    updateActive(0);
+  }
+
+  // ----- Mobile day-tabs: switch between days without scrolling -----
+  // Each plan has a horizontal tab strip (one tab per day); tapping a tab
+  // shows that day's classes and hides the others.
+  function initDayTabs() {
+    document.querySelectorAll('.day-tabs-strip').forEach(strip => {
+      strip.querySelectorAll('.day-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const idx = tab.dataset.dayTab;
+          const list = tab.closest('.day-list');
+          if (!list) return;
+          list.querySelectorAll('.day-tab').forEach(t => t.classList.toggle('is-active', t === tab));
+          list.querySelectorAll('.day-panel').forEach(p =>
+            p.classList.toggle('is-active', p.dataset.dayPanel === idx)
+          );
+          // Scroll the active tab into view within the strip (for many days)
+          tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const data = loadResponse();
     if (!data) {
@@ -503,5 +678,7 @@
     renderWarnings(data);
     renderPlans(data);
     renderMeta(data);
+    initCarousel((data.plans || []).length);
+    initDayTabs();
   });
 })();

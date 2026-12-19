@@ -3,19 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>برنامه پیشنهادی | ترمیو</title>
-  <meta name="description" content="برنامه هفتگی پیشنهادی بدون تداخل زمانی تولیدشده توسط سامانه ترمیو.">
+  <title>برنامه پیشنهادی | ترمینو</title>
+  <meta name="description" content="برنامه هفتگی پیشنهادی بدون تداخل زمانی تولیدشده توسط سامانه ترمینو.">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/png" href="assets/fav-icon.png">
+  <link rel="apple-touch-icon" href="assets/fav-icon.png">
 </head>
 <body>
 
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand">
-        <span class="logo">T</span>
+        <img class="brand-logo" src="assets/termino-logo.png" alt="لوگوی ترمینو"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex'">
+        <span class="logo" style="display:none">T</span>
         <span class="brand-text">
-          <span class="name">ترمیو</span>
+          <span class="name">ترمینو</span>
           <span class="sub">سامانه برنامه‌ریزی تحصیلی</span>
         </span>
       </a>
@@ -49,14 +53,21 @@
       <!-- Summary strip -->
       <div class="summary-strip" id="summaryStrip"></div>
 
-      <!-- Plan tabs -->
+      <!-- Plan tabs (desktop: sticky jump bar / mobile: hidden, replaced by carousel nav) -->
       <div class="plan-tabs" id="planTabs"></div>
+
+      <!-- Mobile carousel controls (visible only on mobile) -->
+      <div class="plan-carousel-nav" id="planCarouselNav" aria-hidden="true">
+        <button class="pc-nav-btn pc-prev" id="pcPrev" aria-label="برنامه قبلی">›</button>
+        <div class="pc-indicator" id="pcIndicator"></div>
+        <button class="pc-nav-btn pc-next" id="pcNext" aria-label="برنامه بعدی">‹</button>
+      </div>
 
       <!-- Warnings -->
       <div id="warningsBox" style="margin-bottom:22px;"></div>
 
-      <!-- Plans container -->
-      <div id="plansContainer"></div>
+      <!-- Plans container (acts as a scroll-snap carousel on mobile) -->
+      <div id="plansContainer" class="plans-carousel"></div>
 
       <!-- Meta info -->
       <div id="metaBox" style="margin-top:22px;"></div>
@@ -67,10 +78,45 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div>© ۱۴۰۴ ترمیو (UnitPlan) — سامانه برنامه‌ریزی هوشمند برنامه تحصیلی</div>
-      <div class="legal">
-        <a href="index.html">صفحه اصلی</a> ·
-        <a href="create.html">ساخت برنامه</a>
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <div class="footer-logo-row">
+            <img class="ftr-logo" src="assets/logo-university.png" alt="لوگو دانشگاه"
+                 onerror="this.style.display='none'">
+            <div class="logo-sep" aria-hidden="true"></div>
+            <img class="ftr-logo" src="assets/logo-faculty.png" alt="لوگو دانشکده"
+                 onerror="this.style.display='none'">
+          </div>
+          <h3 class="footer-title">دانشگاه آزاد اسلامی — واحد مستقل نجف‌آباد</h3>
+          <p class="footer-sub">دانشکده مهارت — گروه نرم‌افزار کامپیوتر</p>
+          <p class="footer-tag">ترمینو (UnitPlan) — سامانه برنامه‌ریزی هوشمند برنامه تحصیلی</p>
+        </div>
+        <div class="footer-col">
+          <h4>دسترسی سریع</h4>
+          <ul>
+            <li><a href="index.html">صفحه اصلی</a></li>
+            <li><a href="create.html">ساخت برنامه</a></li>
+            <li><a href="index.html#how">نحوه کارکرد</a></li>
+            <li><a href="index.html#faq">سوالات رایج</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>اطلاعات تماس</h4>
+          <ul class="contact-list">
+            <li><span class="ci-label">آدرس:</span> اصفهان، نجف‌آباد، دانشگاه آزاد اسلامی واحد مستقل نجف‌آباد، دانشکده مهارت</li>
+            <li><span class="ci-label">تلفن:</span> <span dir="ltr">۰۳۱-۴۲۳۹۲۰۰</span></li>
+            <li><span class="ci-label">کد پستی:</span> <span dir="ltr">۸۱۵۱۷۳۳۸۹۸</span></li>
+            <li><span class="ci-label">ایمیل:</span> <a href="mailto:info@iaun.ac.ir" dir="ltr">info@iaun.ac.ir</a></li>
+            <li><span class="ci-label">وب‌سایت:</span> <a href="https://www.iaun.ac.ir" target="_blank" rel="noopener" dir="ltr">www.iaun.ac.ir</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© ۱۴۰۴ دانشگاه آزاد اسلامی واحد مستقل نجف‌آباد — تمامی حقوق محفوظ است.</div>
+        <div class="legal">
+          <a href="index.html">صفحه اصلی</a> ·
+          <a href="create.html">ساخت برنامه</a>
+        </div>
       </div>
     </div>
   </footer>

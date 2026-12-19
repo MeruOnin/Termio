@@ -69,14 +69,29 @@
       });
     }
 
-    // Step 2: time order check
+    // Step 2: time range and order checks (08:00–18:00)
     if (n === 2) {
       const e = document.getElementById('earliest_time').value;
       const l = document.getElementById('latest_time').value;
-      if (e && l && e >= l) {
+      const MIN_T = '08:00', MAX_T = '18:00';
+      if (e && e < MIN_T) {
+        ok = false;
+        showToast('ساعت شروع نمی‌تواند قبل از ۰۸:۰۰ صبح باشد.', 'error');
+        document.getElementById('earliest_time').closest('.field').classList.add('has-error');
+      } else if (l && l > MAX_T) {
+        ok = false;
+        showToast('ساعت پایان نمی‌تواند بعد از ۱۸:۰۰ باشد.', 'error');
+        document.getElementById('latest_time').closest('.field').classList.add('has-error');
+      } else if (e && l && e >= l) {
         ok = false;
         showToast('ساعت پایان باید بعد از ساعت شروع باشد.', 'error');
         document.getElementById('latest_time').closest('.field').classList.add('has-error');
+      }
+      // max_units is enforced to 12–24 by the slider min/max, but double-check
+      const mu = +document.getElementById('max_units').value;
+      if (mu < 12 || mu > 24) {
+        ok = false;
+        showToast('حداکثر واحد باید بین ۱۲ تا ۲۴ باشد.', 'error');
       }
     }
 
@@ -87,6 +102,15 @@
           ok = false;
           showToast('در حالت ترم آخر، حداقل یک درس باقی‌مانده انتخاب کنید.', 'error');
         }
+      }
+      // Cap checks for required (≤3) and failed (≤4)
+      if (picked.required.size > 3) {
+        ok = false;
+        showToast('حداکثر ۳ درس موردنظر می‌توانید انتخاب کنید.', 'error');
+      }
+      if (picked.failed.size > 4) {
+        ok = false;
+        showToast('حداکثر ۴ درس تجدیدشده می‌توانید انتخاب کنید.', 'error');
       }
     }
 
@@ -143,6 +167,24 @@
   const step3Desc = document.getElementById('step3Desc');
   const ssRowPassed = document.getElementById('ssRowPassed');
   const ssLabelPassed = document.getElementById('ssLabelPassed');
+  const currentTermSel = document.getElementById('current_term');
+  const lastTermHint = document.getElementById('lastTermHint');
+
+  // The "last term" option is only available from term 4 onward. When the
+  // student is in term 1–3 the switch is disabled (and auto-unchecked if it
+  // was somehow on).
+  function refreshLastTermAvailability() {
+    const term = +currentTermSel.value;
+    const allowed = term >= 4;
+    isLastTerm.disabled = !allowed;
+    if (!allowed && isLastTerm.checked) {
+      isLastTerm.checked = false;
+      applyLastTermMode(false);
+      updateSidebar();
+    }
+    if (lastTermHint) lastTermHint.style.display = allowed ? 'none' : 'block';
+  }
+  currentTermSel.addEventListener('change', refreshLastTermAvailability);
 
   function applyLastTermMode(isLast) {
     if (isLast) {
@@ -189,6 +231,25 @@
     const filterEl = picker.querySelector('[data-cp-filter]');
     const pickedEl = document.querySelector('[data-picked="' + key + '"]');
 
+    // Max units cap for the "remaining" picker (last-term mode).
+    // When the sum of selected courses' units reaches this cap, further
+    // selections are disabled (the student cannot exceed 26 units).
+    const REMAINING_MAX_UNITS = 26;
+    // Optional hard cap on the number of courses a student may pick in this
+    // list (e.g. required ≤ 3, failed ≤ 4). Set via data-max-count on the
+    // picker element.
+    const maxCount = +picker.dataset.maxCount || 0;
+
+    // Sum the units of currently-picked courses for a given key.
+    function pickedUnits(k) {
+      let sum = 0;
+      picked[k].forEach(code => {
+        const c = TermioData.findByCode(code);
+        if (c) sum += (+c.total_units || 0);
+      });
+      return sum;
+    }
+
     function render() {
       const q = searchEl.value;
       const typeF = filterEl.value;
@@ -198,15 +259,33 @@
         list = list.filter(c => !picked.passed.has(String(c.course_code)));
       }
       const results = TermioData.search(q, typeF, list);
+
+      // For the "remaining" picker, compute the unit cap state so we can
+      // disable unselected rows once the 26-unit ceiling is reached.
+      const isRemaining = key === 'remaining';
+      const usedUnits = isRemaining ? pickedUnits('remaining') : 0;
+      const atUnitCap = isRemaining && usedUnits >= REMAINING_MAX_UNITS;
+      // Count cap (required/failed): once the limit is reached, unselected rows
+      // are disabled until the user unselects one.
+      const atCountCap = maxCount > 0 && picked[key].size >= maxCount;
+
       if (results.length === 0) {
         listEl.innerHTML = '<div class="cp-empty">موردی یافت نشد.</div>';
+        // Still show the unit meter for the remaining picker
+        if (isRemaining) renderUnitMeter();
         return;
       }
       listEl.innerHTML = results.map(c => {
         const code = String(c.course_code);
         const selected = picked[key].has(code);
+        // Disable this row if at cap AND it is not already selected
+        const units = +c.total_units || 0;
+        const wouldExceed = isRemaining && !selected && (usedUnits + units > REMAINING_MAX_UNITS);
+        const disabled = (!selected) && ((isRemaining && (atUnitCap || wouldExceed)) || atCountCap);
+        const disabledCls = disabled ? ' is-disabled' : '';
+        const disabledAttr = disabled ? ' aria-disabled="true"' : '';
         return `
-          <div class="course-row ${selected ? 'selected' : ''}" data-code="${code}">
+          <div class="course-row ${selected ? 'selected' : ''}${disabledCls}" data-code="${code}"${disabledAttr}>
             <div class="cbox"></div>
             <div class="c-info">
               <span class="c-name">${c.course_name}</span>
@@ -218,8 +297,22 @@
         `;
       }).join('');
 
+      // Render the unit meter above the list for the remaining picker
+      if (isRemaining) renderUnitMeter();
+
       listEl.querySelectorAll('.course-row').forEach(row => {
         row.addEventListener('click', () => {
+          if (row.classList.contains('is-disabled')) {
+            // Friendly toasts when the user tries to exceed a cap
+            if (isRemaining && atUnitCap) {
+              showToast('سقف ۲۶ واحد تکمیل شده است. برای افزودن درس جدید، ابتدا یکی از دروس انتخاب‌شده را حذف کنید.', 'warn');
+            } else if (isRemaining) {
+              showToast('افزودن این درس از سقف ۲۶ واحد فراتر می‌رود.', 'warn');
+            } else if (atCountCap) {
+              showToast(`حداکثر ${toFa(maxCount)} درس می‌توانید انتخاب کنید. برای افزودن درس جدید، ابتدا یکی از دروس انتخاب‌شده را حذف کنید.`, 'warn');
+            }
+            return;
+          }
           const code = row.dataset.code;
           if (picked[key].has(code)) picked[key].delete(code);
           else picked[key].add(code);
@@ -235,12 +328,40 @@
       });
     }
 
+    // Unit meter: shows used / 26 units with a progress bar, shown only for
+    // the "remaining" picker. Inserted above the list.
+    function renderUnitMeter() {
+      let meter = picker.querySelector('.cp-unit-meter');
+      if (!meter) {
+        meter = document.createElement('div');
+        meter.className = 'cp-unit-meter';
+        picker.insertBefore(meter, listEl);
+      }
+      const used = pickedUnits('remaining');
+      const pct = Math.min(100, Math.round((used / REMAINING_MAX_UNITS) * 100));
+      const over = used > REMAINING_MAX_UNITS;
+      const atCap = used >= REMAINING_MAX_UNITS;
+      meter.innerHTML = `
+        <div class="cp-um-row">
+          <span class="cp-um-label">واحدهای باقی‌مانده انتخاب‌شده</span>
+          <span class="cp-um-val ${atCap ? 'is-cap' : ''}">${toFa(used)} / ${toFa(REMAINING_MAX_UNITS)} واحد</span>
+        </div>
+        <div class="cp-um-bar"><div class="cp-um-fill ${over ? 'is-over' : atCap ? 'is-cap' : ''}" style="width:${pct}%"></div></div>
+        ${atCap ? '<div class="cp-um-hint">سقف ۲۶ واحد تکمیل شد — برای افزودن درس، یکی از انتخاب‌ها را حذف کنید.</div>' : ''}
+      `;
+    }
+
     function renderPicked() {
       if (picked[key].size === 0) {
-        pickedEl.innerHTML = '';
+        pickedEl.innerHTML = maxCount
+          ? `<span class="picked-count">۰ از ${toFa(maxCount)} درس انتخاب شده</span>`
+          : '';
         return;
       }
-      pickedEl.innerHTML = Array.from(picked[key]).map(code => {
+      const countText = maxCount
+        ? `<span class="picked-count">${toFa(picked[key].size)} از ${toFa(maxCount)} درس انتخاب شده</span>`
+        : '';
+      pickedEl.innerHTML = countText + Array.from(picked[key]).map(code => {
         const c = TermioData.findByCode(code);
         const name = c ? c.course_name : code;
         return `<span class="pill">${name}<span class="x" data-code="${code}">×</span></span>`;
@@ -487,6 +608,7 @@
 
   // ----- Init -----
   document.addEventListener('DOMContentLoaded', () => {
+    refreshLastTermAvailability();
     applyLastTermMode(isLastTerm.checked);
     initPickers();
     updateSidebar();

@@ -3,19 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ساخت برنامه | ترمیو</title>
-  <meta name="description" content="ساخت برنامه هفتگی تحصیلی بدون تداخل زمانی در سامانه ترمیو.">
+  <title>ساخت برنامه | ترمینو</title>
+  <meta name="description" content="ساخت برنامه هفتگی تحصیلی بدون تداخل زمانی در سامانه ترمینو.">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/png" href="assets/fav-icon.png">
+  <link rel="apple-touch-icon" href="assets/fav-icon.png">
 </head>
 <body>
 
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="brand">
-        <span class="logo">T</span>
+        <img class="brand-logo" src="assets/termino-logo.png" alt="لوگوی ترمینو"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex'">
+        <span class="logo" style="display:none">T</span>
         <span class="brand-text">
-          <span class="name">ترمیو</span>
+          <span class="name">ترمینو</span>
           <span class="sub">سامانه برنامه‌ریزی تحصیلی</span>
         </span>
       </a>
@@ -126,13 +130,14 @@
                     <div class="switch-row">
                       <div class="lbl">
                         آیا این ترم آخر شماست؟
-                        <small>در صورت فعال‌سازی، فهرست دروس باقی‌مانده دریافت می‌شود.</small>
+                        <small>تنها از ترم ۴ به بالا قابل انتخاب است. در صورت فعال‌سازی، فهرست دروس باقی‌مانده دریافت می‌شود.</small>
                       </div>
                       <label class="switch">
                         <input type="checkbox" id="is_last_term" name="is_last_term">
                         <span class="slider"></span>
                       </label>
                     </div>
+                    <div class="hint" id="lastTermHint" style="display:none;color:var(--danger,#dc2626);">ترم آخر تنها برای دانشجویان ترم ۴ به بالا در دسترس است.</div>
                   </div>
                 </div>
 
@@ -166,23 +171,24 @@
                   <div class="field">
                     <label for="max_units">حداکثر واحد <span class="req">*</span></label>
                     <div class="range-wrap">
-                      <input type="range" id="max_units_range" min="6" max="24" step="1" value="18">
+                      <input type="range" id="max_units_range" min="12" max="24" step="1" value="18">
                       <span class="value" id="max_units_val">۱۸</span>
                     </div>
                     <input type="hidden" id="max_units" name="max_units" value="18">
+                    <div class="hint">بار درسی باید بین ۱۲ تا ۲۴ واحد باشد.</div>
                   </div>
                 </div>
 
                 <div class="grid-2">
                   <div class="field">
                     <label for="earliest_time">ساعت شروع حضور <span class="req">*</span></label>
-                    <input type="time" id="earliest_time" name="earliest_time" value="08:00" required>
-                    <div class="hint">معمولاً دانشگاه از ساعت ۸:۰۰ صبح آغاز می‌شود.</div>
+                    <input type="time" id="earliest_time" name="earliest_time" value="08:00" min="08:00" max="18:00" required>
+                    <div class="hint">ساعت شروع باید بین ۰۸:۰۰ صبح تا ۱۸:۰۰ باشد.</div>
                   </div>
                   <div class="field">
                     <label for="latest_time">ساعت پایان حضور <span class="req">*</span></label>
-                    <input type="time" id="latest_time" name="latest_time" value="17:00" required>
-                    <div class="hint">معمولاً دانشگاه تا ساعت ۱۸:۰۰ فعال است.</div>
+                    <input type="time" id="latest_time" name="latest_time" value="17:00" min="08:00" max="18:00" required>
+                    <div class="hint">ساعت پایان باید بین ۰۸:۰۰ صبح تا ۱۸:۰۰ باشد.</div>
                   </div>
                 </div>
 
@@ -266,8 +272,8 @@
 
                 <!-- Failed courses -->
                 <div class="field">
-                  <label>دروس تجدیدشده <small style="color:var(--text-muted); font-weight:500;">(اختیاری)</small></label>
-                  <div class="course-picker" data-picker="failed">
+                  <label>دروس تجدیدشده <small style="color:var(--text-muted); font-weight:500;">(اختیاری — نهایتاً ۴ درس)</small></label>
+                  <div class="course-picker" data-picker="failed" data-max-count="4">
                     <div class="cp-head">
                       <input type="text" placeholder="جستجو..." data-cp-search>
                       <select data-cp-filter>
@@ -288,8 +294,8 @@
 
                 <!-- Required courses -->
                 <div class="field">
-                  <label>دروس موردنظر <small style="color:var(--text-muted); font-weight:500;">(اختیاری — درسی که حتماً می‌خواهید بردارید)</small></label>
-                  <div class="course-picker" data-picker="required">
+                  <label>دروس موردنظر <small style="color:var(--text-muted); font-weight:500;">(اختیاری — نهایتاً ۳ درس که حتماً در برنامه شما خواهد بود)</small></label>
+                  <div class="course-picker" data-picker="required" data-max-count="3">
                     <div class="cp-head">
                       <input type="text" placeholder="جستجو..." data-cp-search>
                       <select data-cp-filter>
@@ -394,10 +400,45 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div>© ۱۴۰۴ ترمیو (UnitPlan) — سامانه برنامه‌ریزی هوشمند برنامه تحصیلی</div>
-      <div class="legal">
-        <a href="index.html">صفحه اصلی</a> ·
-        <a href="create.html">ساخت برنامه</a>
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <div class="footer-logo-row">
+            <img class="ftr-logo" src="assets/logo-university.png" alt="لوگو دانشگاه"
+                 onerror="this.style.display='none'">
+            <div class="logo-sep" aria-hidden="true"></div>
+            <img class="ftr-logo" src="assets/logo-faculty.png" alt="لوگو دانشکده"
+                 onerror="this.style.display='none'">
+          </div>
+          <h3 class="footer-title">دانشگاه آزاد اسلامی — واحد مستقل نجف‌آباد</h3>
+          <p class="footer-sub">دانشکده مهارت — گروه نرم‌افزار کامپیوتر</p>
+          <p class="footer-tag">ترمینو (UnitPlan) — سامانه برنامه‌ریزی هوشمند برنامه تحصیلی</p>
+        </div>
+        <div class="footer-col">
+          <h4>دسترسی سریع</h4>
+          <ul>
+            <li><a href="index.html">صفحه اصلی</a></li>
+            <li><a href="create.html">ساخت برنامه</a></li>
+            <li><a href="index.html#how">نحوه کارکرد</a></li>
+            <li><a href="index.html#faq">سوالات رایج</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>اطلاعات تماس</h4>
+          <ul class="contact-list">
+            <li><span class="ci-label">آدرس:</span> اصفهان، نجف‌آباد، دانشگاه آزاد اسلامی واحد مستقل نجف‌آباد، دانشکده مهارت</li>
+            <li><span class="ci-label">تلفن:</span> <span dir="ltr">۰۳۱-۴۲۳۹۲۰۰</span></li>
+            <li><span class="ci-label">کد پستی:</span> <span dir="ltr">۸۱۵۱۷۳۳۸۹۸</span></li>
+            <li><span class="ci-label">ایمیل:</span> <a href="mailto:info@iaun.ac.ir" dir="ltr">info@iaun.ac.ir</a></li>
+            <li><span class="ci-label">وب‌سایت:</span> <a href="https://www.iaun.ac.ir" target="_blank" rel="noopener" dir="ltr">www.iaun.ac.ir</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© ۱۴۰۴ دانشگاه آزاد اسلامی واحد مستقل نجف‌آباد — تمامی حقوق محفوظ است.</div>
+        <div class="legal">
+          <a href="index.html">صفحه اصلی</a> ·
+          <a href="create.html">ساخت برنامه</a>
+        </div>
       </div>
     </div>
   </footer>
