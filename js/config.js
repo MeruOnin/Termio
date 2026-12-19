@@ -40,7 +40,7 @@
 window.TermioConfig = {
   // Backend schedule-generation endpoint.
   // Change this if your backend lives at a different host/port.
-  API_ENDPOINT: 'https://termino-service-z0j-termino1.runflare.cloud/api/v1/schedules/generate/',
+  API_ENDPOINT: 'https://termino-service-yl5-termino1.runflare.cloud/api/v1/schedules/generate/',
 
   // Fallback sample response (used when the backend is unreachable,
   // so the UI can still be previewed). Set to null to disable.
