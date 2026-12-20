@@ -5,7 +5,7 @@
 (function () {
   // Config is loaded from js/config.js (loaded before this file).
   const CFG = window.TermioConfig || {
-    API_ENDPOINT: 'https://termino-service-lh8-termino1.runflare.cloud/api/v1/schedules/generate/',
+    API_ENDPOINT: 'https://termino-service-vbo-termino1.runflare.cloud/api/v1/schedules/generate/',
     SAMPLE_RESPONSE_URL: 'data/sample-response.json',
     REQUEST_TIMEOUT_MS: 45000,
     FORCE_SAMPLE: false
